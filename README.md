@@ -23,3 +23,5 @@ python servidor.py
 Abre [el visor](http://127.0.0.1:8751/isaac). Para simular con RTX sigue la guía. Este repositorio incluye una copia de inferencia de go2-policy-bench con [huellas SHA-256](POLITICAS.json). El banco es el origen de los pesos. Los módulos importados de ese banco se incluyen para inferencia. Los entrenadores y escenarios históricos completos se ejecutan en el repositorio de origen.
 
 Los activos del Go2 conservan la [licencia de Unitree](unitree_go2/LICENSE). Texturas e iluminación de Poly Haven bajo CC0. Los USD de NVIDIA se descargan por separado.
+
+**Autor** [David (@david2526IA)](https://github.com/david2526IA)
