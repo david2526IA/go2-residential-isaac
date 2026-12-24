@@ -1,4 +1,8 @@
-# Unitree Go2 · Laboratorio residencial en NVIDIA Isaac Sim
+# Unitree Go2 · Reparto autónomo con LiDAR RTX y visión de profundidad en NVIDIA Isaac Sim
+
+Ejecuta una ruta de dos entregas, observa el robot desde dos cámaras y revisa cómo responde a los obstáculos. Las nueve grabaciones se pueden consultar en CPU. Para generar misiones nuevas hacen falta Isaac Sim y una GPU compatible.
+
+El banco de PhysX registró 21 éxitos en 37 ensayos. La recuperación con una pata sin par sigue siendo experimental. El perfil LiDAR aproxima el L2 en simulación. No se ha validado en hardware.
 
 [Guía, alcance y resultados](ISAAC_SIM.md) · [Vídeo](resultados/rtx/sensores.mp4) · [Banco PhysX](resultados/rtx/politicas.csv)
 
