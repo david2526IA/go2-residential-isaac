@@ -1,0 +1,7 @@
+*.pt binary
+*.npz binary
+*.mp4 binary
+*.png binary
+*.obj -diff
+*.csv text eol=lf
+*.sh text eol=lf

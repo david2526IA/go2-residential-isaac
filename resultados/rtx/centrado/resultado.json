@@ -1,0 +1,23 @@
+{
+  "modo": "centrado",
+  "pata": null,
+  "tiempo": 8.98,
+  "metros": 2.962732415467144,
+  "pico": 6.249022016933083,
+  "fin": [
+    2.6948487758636475,
+    -0.016284506767988205,
+    0.27241265773773193
+  ],
+  "error": 0.04771370722490916,
+  "carga_kg": 1.0,
+  "balanceo_grados": 10.205383230727879,
+  "caida": false,
+  "erguido": true,
+  "muestras": 88,
+  "real": 11.112671793000118,
+  "exito": true,
+  "hz_efectivos": 9.440821242932948,
+  "factor_tiempo": 0.8080864950638164,
+  "retornos_mediana": 163263.0
+}

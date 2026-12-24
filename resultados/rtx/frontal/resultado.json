@@ -1,0 +1,32 @@
+{
+  "modo": "frontal",
+  "pata": null,
+  "tiempo": 14.98,
+  "metros": 2.6252229847285378,
+  "pico": 5.394271802814869,
+  "fin": [
+    2.3519465923309326,
+    0.02523733116686344,
+    0.30293017625808716
+  ],
+  "error": 0.10740149008700463,
+  "carga_kg": 1.75,
+  "balanceo_grados": null,
+  "caida": false,
+  "erguido": true,
+  "muestras": 148,
+  "real": 17.903004773000248,
+  "exito": true,
+  "formato": "M",
+  "posicion_bulto": [
+    3.366786241531372,
+    -0.10608158260583878,
+    0.056499987840652466
+  ],
+  "suelta": 7.0,
+  "rebote_m": 3.624121804750302e-05,
+  "depositado": true,
+  "hz_efectivos": 9.114295120876015,
+  "factor_tiempo": 0.8367310510128183,
+  "retornos_mediana": 1943.0
+}

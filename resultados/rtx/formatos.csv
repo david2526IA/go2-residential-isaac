@@ -1,0 +1,7 @@
+modo,formato,carga_kg,error,suelta,rebote_m,depositado,erguido,exito
+formatos,S,1.0,0.1400520814575669,7.0200000000000005,6.789490580558916e-05,False,True,False
+formatos,M,1.75,0.09811827735153013,7.0,0.0005245371432974905,True,True,True
+formatos,L,2.5,0.14999888858604743,6.9,2.5032653938980576e-05,True,True,True
+precision_cinta,S,1.0,0.1228767980487498,7.04,6.803750991821178e-05,False,True,False
+precision_cinta,M,1.75,0.09811827735153013,7.0,0.0005245371432974905,True,True,True
+precision_cinta,L,2.5,0.15024660682716925,6.9,2.363219391554594e-05,True,True,True

@@ -1,0 +1,23 @@
+{
+  "modo": "cortes",
+  "pata": null,
+  "tiempo": 7.98,
+  "metros": 2.8551950051187305,
+  "pico": 5.8211429852478185,
+  "fin": [
+    2.6011810302734375,
+    -0.02724292129278183,
+    0.2790103256702423
+  ],
+  "error": 0.05590589025968304,
+  "carga_kg": null,
+  "balanceo_grados": null,
+  "caida": false,
+  "erguido": true,
+  "muestras": 78,
+  "real": 11.373867995999944,
+  "exito": true,
+  "hz_efectivos": 8.372295313689246,
+  "factor_tiempo": 0.7016082833743519,
+  "retornos_mediana": 200553.5
+}

@@ -1,0 +1,23 @@
+{
+  "modo": "precision",
+  "pata": null,
+  "tiempo": 7.98,
+  "metros": 2.8367887815111317,
+  "pico": 7.0419668514108835,
+  "fin": [
+    2.622425079345703,
+    -0.009225144982337952,
+    0.27772852778434753
+  ],
+  "error": 0.029077131031721794,
+  "carga_kg": null,
+  "balanceo_grados": null,
+  "caida": false,
+  "erguido": true,
+  "muestras": 78,
+  "real": 9.362943825999992,
+  "exito": true,
+  "hz_efectivos": 9.99992207852926,
+  "factor_tiempo": 0.8522960458056269,
+  "retornos_mediana": 1628.0
+}

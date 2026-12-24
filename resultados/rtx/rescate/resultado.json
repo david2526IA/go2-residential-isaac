@@ -1,0 +1,23 @@
+{
+  "modo": "rescate",
+  "pata": "RL",
+  "tiempo": 10.98,
+  "metros": 3.9580299923883615,
+  "pico": 179.99998162898126,
+  "fin": [
+    2.6413142681121826,
+    -0.001240492332726717,
+    0.27769380807876587
+  ],
+  "error": 0.008773867998471368,
+  "carga_kg": null,
+  "balanceo_grados": null,
+  "caida": true,
+  "erguido": true,
+  "muestras": 108,
+  "real": 19.329827740999917,
+  "exito": true,
+  "hz_efectivos": 7.105857351573913,
+  "factor_tiempo": 0.5680340325387718,
+  "retornos_mediana": 191114.0
+}

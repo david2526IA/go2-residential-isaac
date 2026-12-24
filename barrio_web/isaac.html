@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G01 · Reparto residencial en Isaac Sim</title>
+<style>
+*{box-sizing:border-box}body{background:#0b1215;color:#f0f3f4;font:15px/1.45 system-ui,sans-serif;margin:0}main{width:95%;max-width:1760px;margin:auto;padding:17px 0}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #2c3940;padding-bottom:15px}a,b{color:#8debd0;text-decoration:none}b,small{font:600 12px/1.6 monospace;letter-spacing:1px}h1{font-size:clamp(21px,2.4vw,36px);letter-spacing:-.04em;margin:12px 0}select,button{background:#1b3039;padding:10px 12px;border:1px solid #37515a;border-radius:7px;color:white;font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:progress}#start{background:#87e8cb;color:#091c18;font-weight:650}nav{justify-content:flex-start}section,aside{background:#101f25;border-radius:12px;padding:14px;border:1px solid #28373d;min-width:0}article{display:grid;grid-template-columns:minmax(0,3.8fr) minmax(285px,1fr);gap:12px;margin:15px 0}.views{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:10px 0}.views canvas{width:100%;background:#071013;border-radius:6px;display:block}#video{width:100%;aspect-ratio:5/2;display:block;margin:10px 0;border-radius:6px}[hidden]{display:none!important}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}aside .metrics{grid-template-columns:1fr 1fr} .metrics div{background:#0a171d;border-radius:6px;padding:10px;color:#a8bdc7;font-size:13px}strong{display:block;color:white;font-size:clamp(16px,1.55vw,25px);font-variant-numeric:tabular-nums}#action,#front{color:#81e7c9}#status{color:#ffcb86}p,label{color:#b3c5cd;font-size:14px}#radar{width:100%;max-width:345px;display:block;margin:auto}footer{margin-top:14px;color:#8aa2ad;font-size:13px}#message{min-height:20px} @media(max-width:980px){article{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:12px}aside .row,aside p{grid-column:1/-1}}@media(max-width:650px){.metrics,.views{grid-template-columns:1fr 1fr}aside{display:block}.views{grid-template-columns:1fr}section{padding:8px}nav{gap:7px}}
+</style>
+<main><header><b>BRAVO ROBOTS　 /　 G01　 /　 ISAAC SIM</b><nav><a href="/">Laboratorio</a></nav></header>
+<div class="row"><h1>Reparto residencial · Unitree Go2</h1><b id="status">CARGANDO</b></div>
+<nav><label>Tarea <select id="mode"><option value="reparto">Reparto</option><option value="inspeccion">Inspección activa</option><option value="cortes">Pérdida de señal</option><option value="rescate">Recuperación · 55 % de par</option><option value="averia">Avería · sin par</option><option value="transporte">Carga suspendida</option><option value="amortiguada">Frenado amortiguado</option><option value="estable">Transporte estable</option><option value="agil">Transporte ágil</option><option value="centrado">Centrado de carga</option><option value="trote">Trote</option><option value="cem">Trote CEM</option><option value="ppo_base">PPO base</option><option value="ppo_altura">PPO altura</option><option value="silencio">Silent Walk</option><option value="precision">Precision Stop</option><option value="tripode">Trípode abierto</option><option value="continua">Trípode con realimentación</option><option value="robusta">Inspección robusta</option><option value="cruce">Cruce de carga</option><option value="ventral">Depósito ventral</option><option value="dorsal">Rampa trasera</option><option value="frontal">Rampa delantera</option><option value="cinta">Cinta de descarga</option><option value="formatos">Cinta por formato</option><option value="precision_cinta">Cinta de precisión</option></select></label>
+<label id="leg" hidden>Pata <select id="paw"><option>FL</option><option selected>FR</option><option>RL</option><option>RR</option></select></label>
+<label>Percepción <select id="sensor"><option value="rtx">LiDAR · referencia</option><option value="fusion">Fusión · profundidad y LiDAR</option><option value="camara">Profundidad</option><option value="lidar">LiDAR · entrenada</option></select></label>
+<label>Portales <select id="route"><option>27 → 28</option><option>27 → 29</option><option>28 → 29</option></select></label>
+<label><span id="kind">Pedidos</span> <select id="load"><option>350 / 550 g</option><option selected>450 / 450 g</option><option>550 / 350 g</option></select></label>
+<button id="start">Iniciar en Isaac Sim</button><label>Grabación <select id="clip"><option value="">Dos entregas</option><option value="fusion">Reparto con fusión</option><option value="cruce">Cruce de carga</option><option value="precision">Precision Stop</option><option value="frontal">Rampa frontal</option><option value="cinta">Cinta</option><option value="rescate">Rescate RL · anterior</option><option value="cortes">Cortes · anterior</option><option value="centrado">Carga · anterior</option></select></label><button id="sample">Sesión grabada</button><button id="follow">Ver directo</button></nav>
+<article><section>
+<div class="row"><b>01　SEGUIMIENTO</b><b>02　AÉREA</b></div>
+<div class="views" id="views" hidden><canvas id="dog" width="800" height="640"></canvas><canvas id="sky" width="800" height="640"></canvas></div>
+<video id="video" playsinline controls muted preload="metadata" src="/isaac/doble.mp4"></video>
+<div class="metrics"><div>Decisión<strong id="action">—</strong></div><div>Velocidad<strong id="speed">—</strong></div><div>Sueltas<strong id="drops">—</strong></div><div>Simulación<strong id="time">—</strong></div></div>
+<p id="message" role="status"></p><nav><a href="/isaac/sensores.mp4">Vídeo con métricas</a><a href="/isaac/telemetria.csv">Telemetría CSV</a><a href="/isaac/resultado.json">Resultado de referencia</a></nav>
+</section>
+<aside><div class="row"><b>LiDAR RTX</b><small id="scan">—</small></div>
+<div class="metrics"><div>Frente ±25°<strong id="front">—</strong></div><div>Mínimo global<strong id="near">—</strong></div><div>Izquierda<strong id="left">—</strong></div><div>Derecha<strong id="right">—</strong></div></div>
+<canvas id="radar" width="400" height="400"></canvas>
+<p id="count"></p><p>Frente arriba · Anillos de 1 m · Nube reducida a 4 m para el visor. Las distancias se calculan hasta 8 m. La raya indica que no hay retorno útil.</p></aside></article>
+<footer>PhysX · Control PPO a 50 Hz · Dos cámaras RTX · Sensor rotativo simulado a 10 Hz. La compensación de movimiento está desactivada en la referencia. El tiempo de simulación puede avanzar más despacio que el reloj real.</footer></main>
+<script>
+const $=id=>document.getElementById(id), v=$('video'),fmt=x=>x==null?'—':x.toFixed(2).replace('.',','),g=$('radar').getContext('2d');
+let series=[],live=false,epoch=0,last='',pending=false;
+$('mode').onchange=()=>{
+ const i=$('mode').selectedIndex;
+ const descarga=i>=20;
+ $('route').parentElement.hidden=$('sensor').parentElement.hidden=i!==0;
+ $('load').parentElement.hidden=!descarga&&i>0&&(i<5||i>=10);
+ $('kind').textContent=i>=5?'Masa':'Pedidos';
+ const items=descarga?(i>=24?['S · 1 kg','M · 1,75 kg','L · 2,5 kg']:['1 kg','1,75 kg','2,5 kg']):i>=5?['0,5 kg','1 kg','2 kg']:['350 / 550 g','450 / 450 g','550 / 350 g'];
+ items.forEach((s,j)=>$('load').options[j].textContent=s);
+ $('leg').hidden=!['rescate','averia','tripode','continua'].includes($('mode').value);
+};
+function show(d){
+ for(const [id,key] of Object.entries({front:'frente',left:'izquierda',right:'derecha',near:'minimo'}))$(id).textContent=d[key]==null?'—':fmt(d[key])+' m';
+ $('time').textContent=fmt(d.t)+' s';$('speed').textContent=fmt(d.v)+' m/s';$('drops').textContent=d.modo&&d.modo!=='reparto'?'—':d.sueltas+' / 2';$('action').textContent=d.accion;
+ $('scan').textContent=fmt(d.t_lidar)+' s';$('count').textContent=(d.perfil?d.perfil+' · '+(d.hz_wall?fmt(d.hz_wall)+' Hz reales':'inicializando')+' · ':'')+(d.profundidad!=null?d.profundidad+' puntos de profundidad · ':'')+d.retornos.toLocaleString('es')+' retornos · '+d.filtrados.toLocaleString('es')+' tras filtrar altura y distancia';
+ g.fillStyle='#081418';g.fillRect(0,0,400,400);g.save();g.translate(200,200);g.strokeStyle='#355159';g.fillStyle='#83a5ac';g.font='14px monospace';
+ for(let i=1;i<=4;i++){g.beginPath();g.arc(0,0,47*i,0,2*Math.PI);g.stroke();g.fillText(i+'',6,16-47*i)}
+ g.fillStyle='#81ebc51b';g.beginPath();g.moveTo(0,0);g.arc(0,0,188,-2.007,-1.134);g.fill();
+ for(const [x,y] of d.nube){if(x*x+y*y>160000)continue;g.fillStyle=x>0&&x<155&&Math.abs(y)<67?'#ffba70':'#79e5ed';g.fillRect(-y*.47-2,-x*.47-2,4,4)}
+ g.fillStyle='white';g.beginPath();g.moveTo(0,-12);g.lineTo(-8,9);g.lineTo(8,9);g.fill();g.restore()
+}
+function replay(){
+ live=false;epoch++;last='';$('start').disabled=false;$('views').hidden=true;v.hidden=false;$('status').textContent='GRABACIÓN · REFERENCIA';
+ $('message').textContent=$('clip').value?'Grabación de '+$('clip').selectedOptions[0].textContent+'. Consulta el resultado de la sesión para comprobar si alcanzó su objetivo.':'Portales 27 y 28 · Dos pedidos de 450 g. Usa los controles del vídeo para revisar cada lectura.';
+ v.currentTime=0;if(series.length)show(series[0])
+}
+async function poll(){
+ if(!live||pending)return;
+ pending=true;const e=epoch;
+ try{
+  const d=await (await fetch('/isaac/estado',{cache:'no-store'})).json();
+  if(e!==epoch)return;
+  $('status').textContent=d.estado.toUpperCase();$('start').disabled=['En directo','Iniciando','Esperando datos'].includes(d.estado);
+  $('message').textContent=d.resultado?(d.resultado.exito?'Objetivos de la misión validados.':'La misión terminó sin cumplir todos los criterios.'):'Las cámaras y la nube proceden de la misma ejecución local de Isaac Sim.';
+  if(!d.imagen){$('message').textContent=d.estado==='Iniciando'?'Cargando USD, PhysX y sensores RTX…':'No hay una transmisión activa. Inicia una misión o consulta la grabación.';return}
+  if(d.resultado){
+   const r=d.resultado;
+   $('message').textContent+=' '+(r.modo==='reparto'?'Regreso a '+fmt(Math.hypot(...r.fin.slice(0,2))*100)+' cm.':'Error final de '+fmt(r.error*100)+' cm.'+(r.balanceo_grados!=null?' Balanceo máximo de '+fmt(r.balanceo_grados)+'°.':''));
+  }
+  const key=d.carpeta+'/'+d.imagen;if(key===last)return;
+  const im=new Image();im.src='/isaac/camara/'+key;await im.decode();if(e!==epoch)return;
+  for(const [i,id] of ['dog','sky'].entries())$(id).getContext('2d').drawImage(im,800*i,0,800,640,0,0,800,640);
+  last=key;show(d)
+ }catch{if(e===epoch)$('message').textContent='Sin conexión con el simulador.'}finally{pending=false}
+}
+function follow(){v.pause();v.hidden=true;$('views').hidden=false;live=true;epoch++;last='';poll()}
+$('follow').onclick=follow;$('sample').onclick=replay;
+$('start').onclick=async()=>{
+ $('start').disabled=true;
+ try{
+ const res=await fetch('/isaac/iniciar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({modo:$('mode').value,sensor:$('sensor').value,pata:$('paw').value,ruta:$('route').selectedIndex,carga:$('load').selectedIndex})});
+ const d=await res.json();if(!res.ok)throw Error(d.error);follow()
+ }catch(err){$('message').textContent=err.message;$('start').disabled=false}
+};
+setInterval(poll,50);
+function update(){if(!live&&!v.seeking&&series.length){const i=Math.min(series.length-1,Math.floor(v.currentTime*10+.0001));if(i!==last){show(series[i]);last=i}}requestAnimationFrame(update)}
+let solicitud=0;
+async function grabacion(){
+ const id=++solicitud, modo=$('clip').value;
+ const base='/isaac/'+(modo?modo+'/':'');
+ series=[];v.pause();v.src=base+'doble.mp4';
+ document.querySelectorAll('a[href^="/isaac/"]').forEach(a=>a.href=base+a.pathname.split('/').pop());
+ try{
+  const res=await fetch(base+'serie.json');
+  if(!res.ok)throw Error('Sesión no disponible');
+  const data=await res.json();
+  if(id===solicitud){series=data;if(!live)replay()}
+ }catch(err){if(id===solicitud)$('message').textContent=err.message}
+}
+$('clip').onchange=()=>{replay();grabacion()};
+grabacion();update();
+if(location.search.includes('directo'))follow();else replay()
+</script></html>

@@ -1,0 +1,10 @@
+{
+  "barridos": 509,
+  "hz_simulados": 10.0,
+  "hz_produccion": 9.999988188990327,
+  "intervalo_p50_ms": 99.99999999999787,
+  "intervalo_p95_ms": 130.13049999999882,
+  "maximo_ms": 247.47999999999593,
+  "intervalos_sobre_110_ms": 46,
+  "diferencia_camara_lidar_s": 0.10000000000000142
+}
